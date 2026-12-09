@@ -12,7 +12,7 @@ st.image("https://images.unsplash.com/photo-1607513746994-51f730a44832",
 За масиви от информация:
 
 # Масиви с информация за игрите
-games = [
+myGames = [
     "Minecraft",
     "Counter strike2",
     "Rocket League",
