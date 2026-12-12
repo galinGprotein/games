@@ -1,14 +1,67 @@
 
 import streamlit as st
 
-st.title("🎮 Моята колекция от игри")
+st.set_page_config(
+    page_title="My Game Zone",
+    page_icon="🎮",
+    layout="wide"
+)
 
-st.header("🎮 Моите любими игри")
+# Неонов дизайн
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #080b18, #10152b, #080b18);
+    color: white;
+}
 
-# Масиви с информация за игрите
+h1 {
+    color: #35e8ff !important;
+    text-align: center;
+    text-shadow: 0 0 15px #00d9ff;
+}
+
+h2, h3 {
+    color: #a855f7 !important;
+}
+
+p {
+    color: #dce5ff;
+}
+
+.game-card {
+    background: #111a30;
+    border: 1px solid #35e8ff;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 12px #00d9ff44;
+}
+
+div[data-testid="stImage"] img {
+    border-radius: 12px;
+}
+
+.stButton button {
+    background: #111a30;
+    color: #35e8ff;
+    border: 1px solid #35e8ff;
+    border-radius: 10px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+st.title("🎮 MY GAME ZONE")
+st.markdown(
+    "<h3 style='text-align:center;'>✦ МОЯТА ГЕЙМИНГ КОЛЕКЦИЯ ✦</h3>",
+    unsafe_allow_html=True
+)
+
+st.divider()
+
 myGames = [
     "Minecraft",
-    "Counter strike 2",
+    "Counter Strike 2",
     "Rocket League",
     "Rust",
     "GTA V",
@@ -45,22 +98,43 @@ images = [
     "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3796990/a5ebdac07485a68a424d09049c4050b555994b01/ss_a5ebdac07485a68a424d09049c4050b555994b01.1920x1080.jpg?t=1794476409"
 ]
 
-# Създаване на две колони
+# Търсачка
+search = st.text_input("🔎 Търси игра...")
+
+st.divider()
+
+st.markdown("## ⚡ МОИТЕ ИГРИ")
+
 col1, col2 = st.columns(2)
 
-# Извеждане на информацията чрез цикъл for
 for i in range(len(myGames)):
-    if i % 2 == 0:
-        with col1:
-            st.subheader(myGames[i])
-            st.write("Жанр:", genres[i])
-            st.image(images[i], width=250)
-            st.divider()
-    else:
-        with col2:
-            st.subheader(myGames[i])
-            st.write("Жанр:", genres[i])
-            st.image(images[i], width=250)
-            st.divider()
 
+    if search.lower() in myGames[i].lower():
 
+        if i % 2 == 0:
+            column = col1
+        else:
+            column = col2
+
+        with column:
+            st.markdown(
+                '<div class="game-card">',
+                unsafe_allow_html=True
+            )
+
+            st.subheader("🎮 " + myGames[i])
+            st.write("⚡ Жанр:", genres[i])
+            st.image(images[i], width=300)
+
+            st.markdown(
+                '</div>',
+                unsafe_allow_html=True
+            )
+
+st.divider()
+
+st.markdown(
+    "<h3 style='text-align:center;color:#35e8ff;'>"
+    "✦ LEVEL UP YOUR GAMING ✦</h3>",
+    unsafe_allow_html=True
+)
